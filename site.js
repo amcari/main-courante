@@ -160,7 +160,7 @@ function shell() {
     <header class="topbar"><span class="brand">Admiral House</span>
       <nav class="tabs">${tabs.map(([k, l]) => `<button data-tab="${k}" ${tab === k ? 'aria-current="page"' : ''}>${l}${
         k === 'onsite' && alertCount ? `<span class="tab-badge" aria-label="${alertCount} alerts">${alertCount}</span>` : ''}</button>`).join('')}</nav>
-      <div class="topbar-end"><button class="me-btn" id="meBtn" title="Change user">${esc(me)}</button></div>
+      <div class="topbar-end"><button class="me-btn" id="meBtn" title="Change user or sign out">${esc(me)} ▾</button></div>
     </header>
     <main class="content" id="main"></main></div>`;
   $root.querySelectorAll('[data-tab]').forEach((b) => { b.onclick = () => { tab = b.dataset.tab; go(); }; });
@@ -188,7 +188,8 @@ async function whoAmI(change) {
         `<button type="button" data-me="${esc(m.full_name)}" aria-pressed="${me === m.full_name}">${esc(m.full_name)}</button>`).join('')}</div>` : ''}
       <label>Someone else<input id="other" autocomplete="name" placeholder="First and last name" value="${esc(managers.some((m) => m.full_name === me) ? '' : me)}"></label>
       <p id="werr" class="error" role="alert" hidden></p>
-      <button type="submit" class="btn primary big">Continue</button></form>`;
+      <button type="submit" class="btn primary big">Continue</button>
+      ${change ? '<button type="button" class="btn big" id="signOut">Sign out</button>' : ''}</form>`;
     let pick = managers.some((m) => m.full_name === me) ? me : '';
     el.querySelectorAll('[data-me]').forEach((b) => {
       b.onclick = () => {
@@ -203,6 +204,7 @@ async function whoAmI(change) {
   if (change) {
     const { el, close } = openModal('Who is using this phone?', '<div id="w"></div>');
     const get = render(el.querySelector('#w'));
+    el.querySelector('#signOut').onclick = () => { me = ''; store.set(ME_KEY, null); close(); clearInterval(timer); go(); };
     el.querySelector('form').onsubmit = (ev) => {
       ev.preventDefault();
       const v = get();
