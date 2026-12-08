@@ -1,0 +1,106 @@
+/* Admiral House – application de site (house managers, supervision)
+   Complète style.css. L'élément fort : le compteur « In the house », lisible d'un coup d'œil. */
+
+.site .content { max-width: 820px; padding-bottom: 7rem; }
+.site .tabs { overflow-x: auto; }
+.site .tabs button { white-space: nowrap; }
+.tab-badge { display: inline-grid; place-items: center; min-width: 1.35rem; height: 1.35rem; margin-left: .3rem; padding: 0 .35rem;
+  border-radius: 999px; background: var(--alert); color: #fff; font-size: .75rem; font-weight: 700; }
+.me-btn { background: none; border: 1.5px solid var(--line); border-radius: 999px; padding: .3rem .8rem; min-height: 36px;
+  font-weight: 600; font-size: .85rem; color: var(--muted); }
+
+/* Bandeaux */
+.banner { border-radius: var(--radius-s); padding: .75rem 1rem; margin: 0 0 1rem; border-left: 5px solid var(--tone, var(--line));
+  background: var(--surface); border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.banner p { margin: 0; }
+.banner.duty { --tone: var(--ok); }
+.banner.noduty { --tone: var(--signal); }
+.banner.alerts { --tone: var(--alert); }
+.banner.alerts h2 { color: var(--alert); }
+.alert-list { list-style: none; margin: .4rem 0 0; padding: 0; }
+.alert-list li { display: flex; justify-content: space-between; gap: .8rem; align-items: center; padding: .5rem 0; border-top: 1px solid var(--line); }
+.alert-list li:first-child { border-top: 0; }
+.alert-list time { font-family: var(--font-num); font-weight: 600; margin-right: .4rem; }
+
+/* Compteur de présence */
+.headcount { display: flex; align-items: baseline; gap: .8rem; margin: .2rem 0 1rem; }
+.headcount strong { font-family: var(--font-num); font-weight: 700; font-size: 4.2rem; line-height: .85; font-variant-numeric: tabular-nums; color: var(--in); }
+.headcount span { font-family: var(--font-num); font-size: 1.5rem; font-weight: 600; }
+.quick { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-bottom: 1.2rem; }
+.quick .btn { min-height: 60px; font-size: 1.05rem; border-top: 5px solid var(--tone); }
+.quick .in { --tone: var(--in); }
+.quick .out { --tone: var(--out); }
+
+/* Listes de personnes */
+.people { list-style: none; margin: 0 0 1.2rem; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-s); }
+.people li { display: grid; grid-template-columns: auto 1fr auto; gap: .2rem .8rem; align-items: center; padding: .6rem .8rem; }
+.people li + li { border-top: 1px solid var(--line); }
+.people .who strong { display: block; }
+.people .who small { color: var(--muted); }
+.people .row-btn { min-height: 40px; padding: .3rem .9rem; font-size: .9rem; }
+.people .row-btn.in { border-color: var(--in); color: var(--in); }
+.people .row-btn.out { border-color: var(--out); color: var(--out); }
+.people.present li { border-left: 4px solid var(--in); }
+.avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .85rem;
+  background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); overflow: hidden; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.avatar.big { width: 72px; height: 72px; font-size: 1.2rem; }
+.team-tag { display: inline-block; font-size: .75rem; font-weight: 600; padding: 0 .45rem; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); margin-left: .3rem; vertical-align: 1px; }
+.section-title { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; }
+.section-title .muted { font-size: .9rem; }
+details.more > summary { cursor: pointer; font-weight: 600; min-height: 40px; color: var(--muted); }
+
+/* Pastilles de statut */
+.pill { display: inline-block; padding: .1rem .55rem; border-radius: 999px; font-size: .78rem; font-weight: 700; border: 1px solid var(--line); background: var(--surface-2); white-space: nowrap; }
+.pill.requested { background: var(--signal); border-color: var(--signal); color: var(--signal-ink); }
+.pill.confirmed { background: var(--in); border-color: var(--in); color: #fff; }
+.pill.done { background: var(--ok); border-color: var(--ok); color: #fff; }
+.pill.cancelled { color: var(--muted); text-decoration: line-through; }
+.pill.ok { color: var(--ok); border-color: var(--ok); }
+.pill.warn { color: var(--signal); border-color: var(--signal); }
+.pill.bad { color: var(--alert); border-color: var(--alert); }
+.pill.in { background: var(--in); border-color: var(--in); color: #fff; }
+.pill.out { background: var(--out); border-color: var(--out); color: #fff; }
+
+/* Réservations */
+.bookings { list-style: none; margin: 0 0 1.2rem; padding: 0; display: grid; gap: .6rem; }
+.booking { width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--tone, var(--line));
+  border-radius: var(--radius-s); padding: .7rem .9rem; display: grid; grid-template-columns: auto 1fr auto; gap: .15rem .9rem; align-items: start; }
+.booking.requested { --tone: var(--signal); }
+.booking.confirmed { --tone: var(--in); }
+.booking.done { --tone: var(--ok); }
+.booking.cancelled { --tone: var(--line); opacity: .7; }
+.booking .when { font-family: var(--font-num); font-weight: 700; font-size: 1.5rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.booking .when small { display: block; font-size: .85rem; font-weight: 600; color: var(--muted); }
+.booking .what strong { display: block; }
+.booking .what p { margin: .1rem 0 0; color: var(--muted); font-size: .92rem; }
+.booking .ref { font-family: var(--font-num); font-weight: 600; color: var(--muted); font-size: .95rem; }
+.kv { display: grid; grid-template-columns: 9rem 1fr; gap: .35rem .8rem; margin: 0 0 1rem; }
+.kv dt { color: var(--muted); font-size: .9rem; }
+.kv dd { margin: 0; font-weight: 600; }
+.three-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+.actions-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.actions-row .btn { flex: 1 1 auto; }
+.btn.danger { color: var(--alert); border-color: color-mix(in srgb, var(--alert) 45%, var(--line)); }
+.mail-btn { text-align: center; }
+
+/* Historique */
+.hist { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-s); }
+.hist li { display: grid; grid-template-columns: 3.6rem auto 1fr; gap: .2rem .8rem; align-items: center; padding: .55rem .8rem; }
+.hist li + li { border-top: 1px solid var(--line); }
+.hist time { font-family: var(--font-num); font-weight: 600; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.hist small { color: var(--muted); display: block; }
+
+/* Annuaire */
+.dir-card { display: grid; grid-template-columns: auto 1fr auto; gap: .2rem .8rem; align-items: center; }
+.badges { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .2rem; }
+.rule { margin: 0 0 1rem; font-size: .92rem; }
+
+/* Écran d'identification */
+.who-am-i .pick button { min-height: 52px; font-size: 1.05rem; }
+
+@media (max-width: 520px) {
+  .three-cols { grid-template-columns: 1fr 1fr; }
+  .kv { grid-template-columns: 7.5rem 1fr; }
+  .headcount strong { font-size: 3.6rem; }
+}
